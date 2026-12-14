@@ -1,0 +1,7 @@
+# test rig
+tools/web/iwer/node_modules/
+# Igor / IDE output
+**/output/
+**/out/
+*.user
+.vs/

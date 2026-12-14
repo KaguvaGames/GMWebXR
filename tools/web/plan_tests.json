@@ -1,0 +1,107 @@
+{
+ "timeout": 420000,
+ "inject": [
+  "iwer/node_modules/iwer/build/iwer.min.js",
+  "iwer_boot.js"
+ ],
+ "steps": [
+  {
+   "until": "GMXR: READY_VR",
+   "timeout": 90000
+  },
+  {
+   "eval": "__xrdev.position.set(0, 1.6, 0); __xrdev.quaternion.set(0, 0, 0, 1); 'head level'"
+  },
+  {
+   "click": [
+    640,
+    360
+   ]
+  },
+  {
+   "until": "GMXR: PRESS_TRIGGER",
+   "timeout": 60000
+  },
+  {
+   "shot": "vr"
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 1); 'trigger down'"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
+  },
+  {
+   "until": "GMXR: SET_AXES",
+   "timeout": 60000
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateAxes('thumbstick', 0.5, -0.75); 'axes'"
+  },
+  {
+   "until": "GMXR: AXES_DONE",
+   "timeout": 60000
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateAxes('thumbstick', 0, 0); 'axes reset'"
+  },
+  {
+   "until": "GMXR: HANDS",
+   "timeout": 60000
+  },
+  {
+   "eval": "__xrdev.primaryInputMode = 'hand'; 'hands'"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "vr_hands"
+  },
+  {
+   "until": "GMXR: CONTROLLERS",
+   "timeout": 60000
+  },
+  {
+   "eval": "__xrdev.primaryInputMode = 'controller'; 'controllers'"
+  },
+  {
+   "until": "GMXR: READY_AR",
+   "timeout": 60000
+  },
+  {
+   "eval": "__xrdev.position.set(0, 1.6, 0); __xrdev.quaternion.set(-0.3826834, 0, 0, 0.9238795); 'head pitched 45 degrees down'"
+  },
+  {
+   "click": [
+    640,
+    360
+   ]
+  },
+  {
+   "until": "GMXR: AR_PIXELS",
+   "timeout": 90000
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "ar"
+  },
+  {
+   "eval": "(function(){var o=[...document.querySelectorAll('canvas')].find(c=>c.style.zIndex==='100000'); if(!o) return 'no fbo overlay (framebuffer is the canvas)'; var x=o.getContext('2d'); var a=function(px,py){return x.getImageData(px,py,1,1).data[3]}; return 'AR alpha: corner ' + a(5,5) + ', centre-bottom ' + a(o.width/4, o.height-5);})()"
+  },
+  {
+   "key": " ",
+   "code": "Space",
+   "keyCode": 32
+  },
+  {
+   "until": "GMXR: RESULT",
+   "timeout": 120000
+  }
+ ]
+}

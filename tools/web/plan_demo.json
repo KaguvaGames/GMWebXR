@@ -1,0 +1,150 @@
+{
+ "timeout": 300000,
+ "inject": [
+  "iwer/node_modules/iwer/build/iwer.min.js",
+  "iwer_boot.js"
+ ],
+ "steps": [
+  {
+   "until": "GMXR-DEMO: immersive-ar",
+   "timeout": 90000
+  },
+  {
+   "eval": "__xrdev.position.set(0, 1.6, 0); __xrdev.quaternion.set(0, 0, 0, 1); 'head level'"
+  },
+  {
+   "shot": "demo_menu"
+  },
+  {
+   "click": [
+    640,
+    328
+   ]
+  },
+  {
+   "until": "GMXR-DEMO: VR room",
+   "timeout": 60000
+  },
+  {
+   "eval": "var r=__xrdev.controllers.right; r.position.set(0.25, 1.2, -0.4); r.quaternion.set(-0.1615, -0.3116, -0.0538, 0.9348); 'right controller aims at the big blue cube'"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "demo_vr"
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 1); 'trigger down'"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
+  },
+  {
+   "until": "GMXR-DEMO: painted cube",
+   "timeout": 10000
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "demo_vr_painted"
+  },
+  {
+   "eval": "__xrdev.primaryInputMode = 'hand'; 'hands'"
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "shot": "demo_vr_hands"
+  },
+  {
+   "eval": "__xrdev.primaryInputMode = 'controller'; 'controllers'"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('b-button', 1); 'B down'"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('b-button', 0); 'B up'"
+  },
+  {
+   "wait": 3000
+  },
+  {
+   "shot": "demo_menu_after_vr"
+  },
+  {
+   "eval": "__xrdev.quaternion.set(-0.3826834, 0, 0, 0.9238795); 'head pitched 45 down'"
+  },
+  {
+   "click": [
+    640,
+    408
+   ]
+  },
+  {
+   "until": "GMXR-DEMO: AR room",
+   "timeout": 60000
+  },
+  {
+   "eval": "var r=__xrdev.controllers.right; r.position.set(0.2, 1.2, -0.3); r.quaternion.set(-0.3826834, 0, 0, 0.9238795); 'right controller points 45 down'"
+  },
+  {
+   "wait": 2500
+  },
+  {
+   "shot": "demo_ar"
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 1); 'trigger down'"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
+  },
+  {
+   "until": "GMXR-DEMO: placed cube 1",
+   "timeout": 10000
+  },
+  {
+   "eval": "var r=__xrdev.controllers.right; r.position.set(-0.3, 1.2, -0.3); r.quaternion.set(-0.3, 0.15, 0, 0.94); 'aim elsewhere'"
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 1); 'trigger down'"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
+  },
+  {
+   "until": "GMXR-DEMO: placed cube 2",
+   "timeout": 10000
+  },
+  {
+   "wait": 2000
+  },
+  {
+   "shot": "demo_ar_placed"
+  },
+  {
+   "eval": "(function(){var o=[...document.querySelectorAll('canvas')].find(c=>c.style.zIndex==='100000'); if(!o) return 'no fbo overlay'; var x=o.getContext('2d'); var a=x.getImageData(2,2,1,1).data[3], b=x.getImageData(o.width/4,o.height/2,1,1).data[3]; return 'AR alpha: corner '+a+' centre '+b;})()"
+  }
+ ]
+}

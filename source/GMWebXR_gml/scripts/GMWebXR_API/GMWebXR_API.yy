@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMWebXR_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMWebXR_API",
+  "parent":{"name":"GMWebXR","path":"folders/GMWebXR.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,6 @@
+{
+  "name": "gmwebxr-test-emulator",
+  "private": true,
+  "description": "Meta's Immersive Web Emulation Runtime, injected into the headless browser by tools/web/xr_cdp.mjs",
+  "dependencies": { "iwer": "2.9.2" }
+}
