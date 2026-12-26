@@ -18,6 +18,20 @@ phone or a PC VR headset. One GML API, `webxr_*`:
 | HTML5 | **Works in the emulator**: autotest 146 passed / 0 failed in headless Edge with Meta's IWER (emulated Quest 3), also with a simulated headset framebuffer and a paused window loop. The demo plan runs end to end. **Not yet run on a real headset.** See [TESTING.md](TESTING.md). |
 | Windows, macOS, Linux, Android, iOS (native) | Not supported (WebXR is a browser API). Every function returns "not supported" and callbacks still run once with `success: 0`, so the same code compiles everywhere. |
 
+## When to use it
+
+**A good choice for:**
+
+- Virtual reality games that open from a web page, with no app to install.
+- Web games that place things in the real room, on browsers that support WebXR.
+- Turning a 3D web game into VR: your Draw event runs once for each eye, with no extra drawing code.
+
+**Better with something else:**
+
+- AR in an app from the App Store or Google Play: use GMAR, because this one works only in HTML5 games.
+- A game you must release soon: it has never run on a real headset, so try it on yours before you promise VR.
+- 3D games played on a normal screen: GameMaker's own 3D camera needs no extension, headset or https page.
+
 ## Quick start
 
 ```gml
