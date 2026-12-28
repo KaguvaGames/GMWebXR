@@ -2,12 +2,17 @@
  "timeout": 300000,
  "inject": [
   "iwer/node_modules/iwer/build/iwer.min.js",
-  "iwer_boot.js"
+  "iwer_boot.js",
+  "film_demo.js"
  ],
  "steps": [
   {
    "until": "GMXR-DEMO: immersive-ar",
    "timeout": 90000
+  },
+  {
+   "until": "GMXR-DEMO: the tower is loaded",
+   "timeout": 60000
   },
   {
    "eval": "__xrdev.position.set(0, 1.6, 0); __xrdev.quaternion.set(0, 0, 0, 1); 'head level'"
@@ -26,7 +31,7 @@
    "timeout": 60000
   },
   {
-   "eval": "var r=__xrdev.controllers.right; r.position.set(0.25, 1.2, -0.4); r.quaternion.set(-0.1615, -0.3116, -0.0538, 0.9348); 'right controller aims at the big blue cube'"
+   "eval": "__film_aim('controllers', 4); 'right controller follows Saturn'"
   },
   {
    "wait": 2500
@@ -41,17 +46,24 @@
    "wait": 800
   },
   {
-   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
-  },
-  {
-   "until": "GMXR-DEMO: painted cube",
+   "until": "GMXR-DEMO: took Saturn",
    "timeout": 10000
   },
   {
    "wait": 1500
   },
   {
-   "shot": "demo_vr_painted"
+   "shot": "demo_vr_planet"
+  },
+  {
+   "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
+  },
+  {
+   "until": "GMXR-DEMO: let go of Saturn",
+   "timeout": 10000
+  },
+  {
+   "eval": "__film_aim(); 'hand still'"
   },
   {
    "eval": "__xrdev.primaryInputMode = 'hand'; 'hands'"
@@ -115,7 +127,7 @@
    "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
   },
   {
-   "until": "GMXR-DEMO: placed cube 1",
+   "until": "GMXR-DEMO: placed planets 1",
    "timeout": 10000
   },
   {
@@ -134,7 +146,7 @@
    "eval": "__xrdev.controllers.right.updateButtonValue('trigger', 0); 'trigger up'"
   },
   {
-   "until": "GMXR-DEMO: placed cube 2",
+   "until": "GMXR-DEMO: placed planets 2",
    "timeout": 10000
   },
   {

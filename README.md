@@ -75,17 +75,20 @@ nothing, so the real world shows. See `obj_xr_ar` for hit tests, a reticle and a
 
 ## Demo
 
-| VR room (both eyes) | Hand tracking | AR: anchored cubes (checkerboard = camera) |
+| VR: a planet in your hand | Hand tracking (both eyes) | AR: anchored solar systems (checkerboard = camera) |
 |---|---|---|
-| ![VR](docs/images/demo_vr_painted.png) | ![Hands](docs/images/demo_vr_hands.png) | ![AR](docs/images/demo_ar_placed.png) |
+| ![VR](docs/images/demo_vr_planet.png) | ![Hands](docs/images/demo_vr_hands.png) | ![AR](docs/images/demo_ar_placed.png) |
 
 Screenshots from the emulator test (IWER, emulated Quest 3, simulated headset framebuffer).
 
 `source/GMWebXR_gml` is a GameMaker project (runtime 2024.14.4.268):
 
 - a menu with Enter VR / Enter AR;
-- a VR room: controller rays paint cubes, with haptics; the sticks walk and turn; hands are drawn as joints;
-- AR: a reticle on real surfaces, and select places anchored cubes.
+- VR: an observatory in a tower at night. Point at a planet of the solar system and pull the trigger: it flies to your hand, with haptics. Move your
+  hand and let go to throw it; it finds its way back. The sticks walk and turn; tracked hands are drawn as joints;
+- AR: a reticle on real surfaces, and select places a small solar system that stays there.
+
+The tower is a baked picture and a small model made by our own script (`python tools/make_tower.py`). Nothing in it comes from others.
 
 The `Autotest` config runs the test room instead.
 

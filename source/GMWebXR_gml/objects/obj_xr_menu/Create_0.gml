@@ -2,6 +2,8 @@
 // gesture the browser asks for) and goes to the room of that mode.
 if (XR_AUTOTEST) { room_goto(rm_xr_tests); exit; }
 
+xr_tower_load();        // the room of the VR demo loads while this menu is open
+
 status_vr = webxr_is_available() ? "checking..." : "no WebXR in this browser";
 status_ar = status_vr;
 message = "";

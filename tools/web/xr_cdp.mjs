@@ -10,8 +10,10 @@
 //   {"key": "Enter", "code": "Enter", "keyCode": 13}   key press held 300 ms
 //   {"shot": "name"}                   screenshot -> name.png
 //   {"until": "text", "timeout": ms}   wait until a console line contains text
+//   {"film": seconds, "every": n}      with ?film=1 (film_clock.js) and film_demo.js: plays the person's visit, 30 pictures a second, and
+//                                      keeps every n-th as film/0000.jpg... ("every": 0 keeps none; "at": {"name": seconds} keeps name.png)
 //   {"cdp": ["Domain.method", {params}]}
-// Writes <outdir>/console.txt. Based on GameNetworkingSockets/tools/html5_check/cdp.mjs.
+// Writes <outdir>/console.txt.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -25,7 +27,7 @@ const profile = path.join(out, "profile_" + Date.now());
 const browser = process.env.XR_BROWSER || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const proc = spawn(browser, [
   "--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run",
-  "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--mute-audio",
+  ...(process.env.XR_GPU ? ["--use-angle=d3d11"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), "--ignore-gpu-blocklist", "--mute-audio", "--hide-scrollbars",
   "--window-size=1280,720", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const logs = [];
@@ -76,6 +78,21 @@ async function run(steps) {
     if (s.shot) {
       const r = await send("Page.captureScreenshot", { format: "png" });
       if (r.result?.data) fs.writeFileSync(path.join(out, s.shot + ".png"), Buffer.from(r.result.data, "base64"));
+    }
+    if (s.film) {
+      const dir = path.join(out, "film"), at = Object.entries(s.at || {});
+      fs.mkdirSync(dir, { recursive: true });
+      let kept = 0;
+      for (let i = 0; i < s.film * 30; i++) {
+        const t = i / 30;
+        const r = await send("Runtime.evaluate", { expression: `__pose(${t}); __words(${t}); __film.step(1000 / 60); __film.step(1000 / 60)`, returnByValue: true });
+        if (r.result?.exceptionDetails) { logs.push("[error] film: " + (r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text)); break; }
+        const name = at.find(([, sec]) => Math.round(sec * 30) === i)?.[0], keep = s.every && i % s.every === 0;
+        if (!name && !keep) continue;
+        const p = await send("Page.captureScreenshot", keep ? { format: "jpeg", quality: 92 } : { format: "png" });
+        if (!p.result?.data) continue;
+        fs.writeFileSync(keep ? path.join(dir, String(kept++).padStart(4, "0") + ".jpg") : path.join(out, name + ".png"), Buffer.from(p.result.data, "base64"));
+      }
     }
     save();
   }

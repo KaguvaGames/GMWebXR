@@ -1,0 +1,45 @@
+{
+ "timeout": 1500000,
+ "inject": [
+  "film_clock.js",
+  "iwer/node_modules/iwer/build/iwer.min.js",
+  "iwer_boot.js",
+  "film_demo.js"
+ ],
+ "steps": [
+  {
+   "until": "GMXR-DEMO: immersive-ar",
+   "timeout": 90000
+  },
+  {
+   "until": "GMXR-DEMO: the tower is loaded",
+   "timeout": 60000
+  },
+  {
+   "wait": 1500
+  },
+  {
+   "shot": "demo_menu"
+  },
+  {
+   "eval": "__pose(0); 'in place'"
+  },
+  {
+   "click": [
+    640,
+    328
+   ]
+  },
+  {
+   "until": "GMXR-DEMO: VR room",
+   "timeout": 60000
+  },
+  {
+   "eval": "__film.start(); 'the clock is ours'"
+  },
+  {
+   "film": 38,
+   "every": 1
+  }
+ ]
+}

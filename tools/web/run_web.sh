@@ -13,13 +13,13 @@ mkdir -p "$WORK"
 if [ -z "${NOBUILD:-}" ]; then
   python "$ROOT/tools/gen_project.py" || exit 1
   echo "== build ($CONFIG)"
-  powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$ROOT/../GameNetworkingSockets/tools/html5_check/build_html5.ps1")" \
+  powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$ROOT/tools/web/build_html5.ps1")" \
       -Project "$(cygpath -w "$ROOT/source/GMWebXR_gml/GMWebXR.yyp")" -Out "$(cygpath -w "$WORK")" -Config "$CONFIG"
   [ -f "$WORK/out/game.zip" ] || { echo "BUILD FAILED"; iconv -f utf-16 -t utf-8 "$WORK/build.log" | grep -iE "error" | head -20; exit 1; }
   rm -rf "$WORK/site"; mkdir -p "$WORK/site"; (cd "$WORK/site" && unzip -q ../out/game.zip)
 fi
 PORT=$((20000 + RANDOM % 20000))
-python "$ROOT/../GameNetworkingSockets/tools/html5_check/serve.py" "$WORK/site" $PORT > "$WORK/serve.log" 2>&1 &
+python "$ROOT/tools/web/serve.py" "$WORK/site" $PORT > "$WORK/serve.log" 2>&1 &
 SERVER=$!
 sleep 1
 RUN="$WORK/run_$(date +%H%M%S)"

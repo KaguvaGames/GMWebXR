@@ -15,7 +15,7 @@ VERSION = "1.0.0"
 
 EV = {"Create_0": (0, 0), "Step_0": (3, 0), "Step_1": (3, 1), "Step_2": (3, 2), "Draw_0": (8, 0),
       "Draw_64": (8, 64), "Draw_72": (8, 72), "Draw_73": (8, 73), "Draw_75": (8, 75), "Draw_76": (8, 76),
-      "Draw_77": (8, 77), "Other_3": (7, 3), "Other_4": (7, 4), "Other_5": (7, 5), "CleanUp_0": (12, 0),
+      "Draw_77": (8, 77), "Other_3": (7, 3), "Other_4": (7, 4), "Other_5": (7, 5), "CleanUp_0": (12, 0), "Other_60": (7, 60), "Other_72": (7, 72),
       "Destroy_0": (1, 0)}
 
 # room -> (objects, width, height). The first room is the start room.
@@ -27,7 +27,7 @@ ROOMS = [
     ("rm_xr_tests", ["obj_xr_tests"], 1280, 720),
 ]
 XR_ROOMS = {"rm_xr_vr", "rm_xr_ar", "rm_xr_tests"}
-PERSISTENT = set()
+PERSISTENT = {"obj_xr_loader"}
 # while the demo is being written, keep only the rooms whose objects exist
 ROOMS = [r for r in ROOMS if all(os.path.isdir(os.path.join(G, "objects", o)) for o in r[1])]
 
@@ -222,9 +222,27 @@ def gen_extension():
     return len(funcs)
 
 
+def gen_shaders():
+    names = sorted(os.listdir(os.path.join(G, "shaders")))
+    for s in names:
+        w(os.path.join(G, "shaders", s, s + ".yy"), '''{
+  "$GMShader":"",
+  "%%Name":"%s",
+  "name":"%s",
+  "parent":{"name":"Scripts","path":"folders/Demo/Scripts.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}''' % (s, s))
+    return names
+
+
 def gen_yyp(objs, scripts):
     res = ['    {"id":{"name":"%s","path":"extensions/%s/%s.yy",},},' % (EXT, EXT, EXT)]
     res += ['    {"id":{"name":"%s","path":"scripts/%s/%s.yy",},},' % (s, s, s) for s in scripts]
+    res += ['    {"id":{"name":"%s","path":"shaders/%s/%s.yy",},},' % (s, s, s) for s in gen_shaders()]
+    inc = [(f, os.path.relpath(b, G).replace("\\", "/")) for b, _d, fs in os.walk(os.path.join(G, "datafiles")) for f in sorted(fs)]
+    inc = "\n".join('    {"$GMIncludedFile":"","%%Name":"%s","CopyToMask":-1,"filePath":"%s","name":"%s","resourceType":"GMIncludedFile","resourceVersion":"2.0",},' % (f, p, f) for f, p in inc)
     res += ['    {"id":{"name":"%s","path":"objects/%s/%s.yy",},},' % (o, o, o) for o in objs]
     res += ['    {"id":{"name":"%s","path":"rooms/%s/%s.yy",},},' % (r[0], r[0], r[0]) for r in ROOMS]
     order = "\n".join('    {"roomId":{"name":"%s","path":"rooms/%s/%s.yy",},},' % (r[0], r[0], r[0]) for r in ROOMS)
@@ -243,7 +261,9 @@ def gen_yyp(objs, scripts):
 %s
   ],
   "ForcedPrefabProjectReferences":[],
-  "IncludedFiles":[],
+  "IncludedFiles":[
+%s
+  ],
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{"IDEVersion":"2024.14.4.222",},
@@ -260,7 +280,7 @@ def gen_yyp(objs, scripts):
   "TextureGroups":[
     {"$GMTextureGroup":"","%%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
   ],
-}''' % (fl, "\n".join(res), order))
+}''' % (fl, inc, "\n".join(res), order))
 
 
 objs = gen_objects()

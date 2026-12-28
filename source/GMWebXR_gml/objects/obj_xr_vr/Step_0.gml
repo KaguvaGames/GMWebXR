@@ -1,13 +1,22 @@
 if (!webxr_session_is_active()) exit;
 var _dt = delta_time / 1000000;
 
-// ray lengths for drawing
-ray_hits = [];
-for (var _i = 0; _i < webxr_input_get_count(); _i++) array_push(ray_hits, pick(_i)[1]);
+clock += _dt;
+planets.update(min(_dt, 0.1));
+
+// where the rays end
+rays = [];
+for (var _i = 0; _i < webxr_input_get_count(); _i++) {
+    var _hit = planets.pick(webxr_input_get_ray_position(_i), webxr_input_get_ray_direction(_i)), _busy = false;
+    for (var _k = 0; _k < array_length(planets.planets); _k++) if (planets.planets[_k].held == webxr_input_get_id(_i)) _busy = true;
+    if (_hit[0] >= 0 && !_busy) planets.planets[_hit[0]].pointed = 1;
+    array_push(rays, _busy ? [-1, false] : [_hit[0] >= 0 ? _hit[1] : 0.7, _hit[0] >= 0]);
+}
 
 // locomotion: left stick walks where the head looks, right stick turns 30 degrees per flick
 var _left = webxr_input_find("left"), _right = webxr_input_find("right");
-var _moved = false;
+var _moved = moved;
+moved = false;
 if (_left >= 0) {
     var _sx = webxr_input_get_axis(_left, WEBXR_AXIS_THUMBSTICK_X), _sy = webxr_input_get_axis(_left, WEBXR_AXIS_THUMBSTICK_Y);
     if (point_distance(0, 0, _sx, _sy) > 0.2) {

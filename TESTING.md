@@ -19,13 +19,15 @@ bash tools/web/run_web.sh tools/web/plan_demo.json Default "?xr_fbo=1800,1000&xr
 - The second adds two headset behaviours the emulator lacks: `xr_fbo=W,H` gives the XR layer its own framebuffer
   of another size than the canvas (copied to an overlay so screenshots show it), and `xr_pause_window=1` stops
   `window.requestAnimationFrame` during the session, as Quest Browser does.
-- The demo plan clicks Enter VR, aims the right controller at a cube and pulls the trigger, switches to hands,
-  presses B to leave, enters AR, places two cubes with the trigger, and checks that the AR frame is transparent.
+- The demo plan clicks Enter VR, aims the right controller at Saturn, takes it with the trigger and lets go, switches to hands,
+  presses B to leave, enters AR, places two solar systems with the trigger, and checks that the AR frame is transparent.
 - Screenshots and `console.txt` go to `D:/gmx_webxr/<config>/run_<time>/` (`GMWEBXR_WORK` changes the folder).
   `NOBUILD=1` reuses the last build.
 
-Last results (2026-12-10): autotest **146 passed, 0 failed, 0 skipped** in both modes; the demo plan reaches every
-step (cube painted, two AR cubes placed, AR alpha 0 in the corners and centre).
+`tools/web/plan_film.json` records a film of the VR room picture by picture; the environment variable `XR_GPU=1` lets Edge use the graphics card.
+
+Last results (2026-12-28): autotest **146 passed, 0 failed, 0 skipped** in both modes; the demo plan reaches every
+step (Saturn taken and let go, two solar systems placed, AR alpha 0 in the corners and centre).
 
 ## 2. On a real Meta Quest (not done yet: needs you)
 

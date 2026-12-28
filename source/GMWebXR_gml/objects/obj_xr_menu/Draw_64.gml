@@ -8,7 +8,7 @@ for (var _i = 0; _i < array_length(buttons); _i++) {
     draw_roundrect(440, _b.y, 840, _b.y + 56, false);
     xr_text(640, _b.y + 18, _b.label, c_white, fa_center);
 }
-xr_text(640, 470, "VR: a room with controller rays (trigger: paint a cube, thumbsticks: move and turn, B/Y: exit).", c_ltgray, fa_center);
-xr_text(640, 495, "AR: point at the floor or a table and press select (trigger, pinch or tap) to place a cube.", c_ltgray, fa_center);
+xr_text(640, 470, "VR: an astronomer's tower (trigger or pinch: take a planet, thumbsticks: walk and turn, B/Y: exit).", c_ltgray, fa_center);
+xr_text(640, 495, "AR: point at the floor or a table and press select (trigger, pinch or tap) to put a small solar system there.", c_ltgray, fa_center);
 xr_text(640, 545, message, c_orange, fa_center);
 xr_text(640, 680, "Keys: V = VR, A = AR, T = tests", c_gray, fa_center);

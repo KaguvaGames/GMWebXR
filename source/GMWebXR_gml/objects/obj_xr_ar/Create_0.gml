@@ -1,10 +1,11 @@
 // GMWebXR demo: AR hit test. A ring follows the real-world surface the head (or a controller) points at; select
-// (trigger, pinch, or a tap on a phone) places a cube there, anchored when the browser supports anchors.
+// (trigger, pinch, or a tap on a phone) places a small solar system there, anchored when the browser supports anchors.
 // The extension clears the XR framebuffer to alpha 0 in AR, so the real world shows wherever nothing is drawn.
 hit_viewer = -1;       // ray from the head
 hit_inputs = {};       // input id -> hit test along that controller's ray
 hit_screen = -1;       // taps on a phone screen
-placed = [];           // { anchor, matrix }
+clock = 0;
+placed = [];           // { anchor, matrix, planets }
 use_anchors = webxr_session_has_feature("anchors");
 reticle = undefined;   // pose matrix of the surface aimed at, or undefined
 
@@ -41,7 +42,8 @@ hit_test_for = function(_input) {
 
 place = function(_h) {
     if (_h < 0 || webxr_hit_test_get_result_count(_h) == 0) return;
-    var _entry = { anchor: -1, matrix: webxr_hit_test_get_result_matrix(_h, 0) };
+    var _entry = { anchor: -1, matrix: webxr_hit_test_get_result_matrix(_h, 0), planets: undefined };
+    _entry.planets = new XrPlanets([_entry.matrix[12], _entry.matrix[13] + 0.14, _entry.matrix[14]], 0.22);
     array_push(placed, _entry);
     if (use_anchors) {
         // anchor it so it stays put on the real surface as tracking improves
@@ -49,7 +51,7 @@ place = function(_h) {
             if (!_e.success) { show_debug_message("GMXR-DEMO: anchor failed: " + _e.error); entry.anchor = -1; }
         }));
     }
-    show_debug_message("GMXR-DEMO: placed cube " + string(array_length(placed)) + " at " + string(webxr_hit_test_get_result_position(_h, 0)));
+    show_debug_message("GMXR-DEMO: placed planets " + string(array_length(placed)) + " at " + string(webxr_hit_test_get_result_position(_h, 0)));
 };
 
 webxr_set_event_callback(method(self, function(_e) {
